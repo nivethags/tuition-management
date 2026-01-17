@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=], initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" name="" id="search">
+
+    <script type="module" >
+
+        const searchContainer = document.getElementById('search');
+
+        
+        const handleSearch=(e)=>{
+            const key=e.target.value;
+            console.log(key);
+            
+        }
+
+        const debounce = (func, delay) => {
+            let timer;
+            return function (...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => func(...args), delay)
+            }
+
+        }
+
+        const searchFunction=debounce(handleSearch,500);
+
+        searchContainer.addEventListener('keyup',searchFunction)
+    </script>
+</body>
+
+</html>
